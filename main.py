@@ -3,6 +3,8 @@ import time
 
 import psutil
 
+from modules.disk_info import show_disk_partitions
+
 GIB = 1024**3
 
 
@@ -28,32 +30,6 @@ def show_disk_info():
     print(f"Used: {disk_used:.2f} GiB")
     print(f"Free: {disk_free:.2f} GiB")
     print(f"Usage: {disk.percent}%")
-
-
-def show_disk_partitions():
-    print("\n=== DISK PARTITIONS ===")
-    partitions = psutil.disk_partitions()
-
-    for partition in partitions:
-        partion_device = partition.device
-
-        if partion_device.startswith("/dev/loop"):
-            continue
-
-        print(f"Device: {partition.device}")
-        print(f"Mountpoint: {partition.mountpoint}")
-        print(f"File system type: {partition.fstype}")
-
-        try:
-            partition_usage = psutil.disk_usage(partition.mountpoint)
-            print(f"Total Size: {partition_usage.total / GIB:.2f} GiB")
-            print(f"Used: {partition_usage.used / GIB:.2f} GiB")
-            print(f"Free: {partition_usage.free / GIB:.2f} GiB")
-            print(f"Usage: {partition_usage.percent}%")
-        except OSError as error:
-            print(f"Unable to access partition: {error}")
-
-        print("-" * 30)
 
 
 def show_processes():
@@ -114,5 +90,5 @@ def show_system_info():
 if __name__ == "__main__":
     # show_system_info()
     # show_disk_info()
-    # show_disk_partitions()
-    show_processes()
+    show_disk_partitions()
+    # show_processes()

@@ -1,0 +1,37 @@
+import psutil
+
+GIB = 1024**3
+
+
+def show_disk_partitions():
+    print("\n=== DISK PARTITIONS ===")
+    partitions = psutil.disk_partitions()
+
+    for partition in partitions:
+        partition_device = partition.device
+
+        if partition_device.startswith("/dev/loop"):
+            continue
+
+        options = partition.opts.split(",")
+        if "ro" in options:
+            access_mode = "Read-Only"
+        else:
+            access_mode = "Read/Write"
+
+        print(f"Partition: {partition_device} ({access_mode})")
+        print(f"Device: {partition.device}")
+        print(f"Mountpoint: {partition.mountpoint}")
+        print(f"File system type: {partition.fstype}")
+        print(f"Options: {partition.opts}")
+
+        try:
+            partition_usage = psutil.disk_usage(partition.mountpoint)
+            print(f"Total Size: {partition_usage.total / GIB:.2f} GiB")
+            print(f"Used: {partition_usage.used / GIB:.2f} GiB")
+            print(f"Free: {partition_usage.free / GIB:.2f} GiB")
+            print(f"Usage: {partition_usage.percent}%")
+        except OSError as error:
+            print(f"Unable to access partition: {error}")
+
+        print("-" * 30)
