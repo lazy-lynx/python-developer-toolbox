@@ -3,6 +3,20 @@ import psutil
 GIB = 1024**3
 
 
+def show_disk_info():
+    disk = psutil.disk_usage("/")
+
+    disk_total = disk.total / GIB
+    disk_used = disk.used / GIB
+    disk_free = disk.free / GIB
+
+    print("\n=== DISK INFORMATION ===")
+    print(f"Total: {disk_total:.2f} GiB")
+    print(f"Used: {disk_used:.2f} GiB")
+    print(f"Free: {disk_free:.2f} GiB")
+    print(f"Usage: {disk.percent}%")
+
+
 def show_disk_partitions():
     print("\n=== DISK PARTITIONS ===")
     partitions = psutil.disk_partitions()
