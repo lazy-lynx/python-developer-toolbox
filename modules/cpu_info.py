@@ -16,8 +16,12 @@ def get_processor_name():
 def show_cpu_monitor():
     try:
         while True:
-            cpu_percent = psutil.cpu_percent(interval=1)
-            print(f"CPU usage: {cpu_percent}%")
+            cpu_percent = psutil.cpu_percent(interval=1, percpu=True)
+
+            print("========== CPU MONITOR ==========\n")
+
+            for index, value in enumerate(cpu_percent, start=1):
+                print(f"Core {index}: {value}%")
 
     except KeyboardInterrupt:
         print("\nMonitoring stopped.")
