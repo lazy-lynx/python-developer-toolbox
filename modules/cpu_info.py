@@ -15,12 +15,21 @@ def get_processor_name():
     return platform.processor()
 
 
+def load_color(usage: float) -> str:
+    if usage < 50:
+        return "green"
+    if usage < 80:
+        return "yellow"
+    return "red"
+
+
 def show_cpu_monitor():
     try:
         with Live(refresh_per_second=1) as live:
             while True:
                 cpu_usage = psutil.cpu_percent(interval=1, percpu=True)
                 total_cpu_usage = sum(cpu_usage) / len(cpu_usage)
+                color = load_color(total_cpu_usage)
 
                 table = Table(title="CPU MONITOR")
 
@@ -28,11 +37,21 @@ def show_cpu_monitor():
                 table.add_column("Usage")
                 table.add_column("Load")
 
-                table.add_row("Total", f"{total_cpu_usage:.1f}%", "Overall")
+                bar = "█" * round(total_cpu_usage / 10)
+                table.add_row(
+                    "Total",
+                    f"[{color}]{total_cpu_usage:.1f}%[/{color}]",
+                    f"[{color}]{bar}[/{color}]",
+                )
 
                 for index, usage in enumerate(cpu_usage, start=1):
-                    bar = "█" * int(usage / 10)
-                    table.add_row(f"Core {index}", f"{usage}%", bar)
+                    color = load_color(usage)
+                    bar = "█" * round(usage / 10)
+                    table.add_row(
+                        f"Core {index}",
+                        f"[{color}]{usage:.1f}%[/{color}]",
+                        f"[{color}]{bar}[/{color}]",
+                    )
 
                 live.update(table)
 
