@@ -4,6 +4,9 @@ import psutil
 from rich.live import Live
 from rich.table import Table
 
+from modules.load_color import load_color
+from modules.memory_info import get_ram_usage
+
 
 def get_processor_name():
     if platform.system() == "Linux":
@@ -15,12 +18,12 @@ def get_processor_name():
     return platform.processor()
 
 
-def load_color(usage: float) -> str:
-    if usage < 50:
-        return "green"
-    if usage < 80:
-        return "yellow"
-    return "red"
+def get_temperature():
+    temps = psutil.sensors_temperatures()
+    sensor = temps.get("k10temp")
+    if not sensor:
+        return "N/A"
+    return f"{sensor[0].current:.1f} °C"
 
 
 def show_cpu_monitor():
@@ -36,12 +39,16 @@ def show_cpu_monitor():
                 table.add_column("Core")
                 table.add_column("Usage")
                 table.add_column("Load")
+                table.add_column("Temperature")
+                table.add_column("RAM")
 
                 bar = "█" * round(total_cpu_usage / 10)
                 table.add_row(
                     "Total",
                     f"[{color}]{total_cpu_usage:.1f}%[/{color}]",
                     f"[{color}]{bar}[/{color}]",
+                    f"{get_temperature()}",
+                    f"{get_ram_usage()}",
                 )
 
                 for index, usage in enumerate(cpu_usage, start=1):
