@@ -4,7 +4,7 @@ import psutil
 from rich.live import Live
 from rich.table import Table
 
-from modules.load_color import load_color
+from modules.load_color import load_color, Metric
 from modules.memory_info import get_ram_usage
 
 
@@ -18,12 +18,11 @@ def get_processor_name():
     return platform.processor()
 
 
-def get_temperature():
-    temps = psutil.sensors_temperatures()
-    sensor = temps.get("k10temp")
+def get_temperature() -> float | None:
+    sensor = psutil.sensors_temperatures().get("k10temp")
     if not sensor:
-        return "N/A"
-    return f"{sensor[0].current:.1f} °C"
+        return None
+    return sensor[0].current
 
 
 def show_cpu_monitor():
@@ -43,11 +42,19 @@ def show_cpu_monitor():
                 table.add_column("RAM")
 
                 bar = "█" * round(total_cpu_usage / 10)
+
+                temp = get_temperature()
+                if temp is None:
+                    temp_text = "N/A"
+                else:
+                    temp_color = load_color(temp, Metric.TEMPERATURE)
+                    temp_text = f"[{temp_color}]{temp:.1f} °C[/{temp_color}]"
+
                 table.add_row(
                     "Total",
                     f"[{color}]{total_cpu_usage:.1f}%[/{color}]",
                     f"[{color}]{bar}[/{color}]",
-                    f"{get_temperature()}",
+                    f"{temp_text}",
                     f"{get_ram_usage()}",
                 )
 
