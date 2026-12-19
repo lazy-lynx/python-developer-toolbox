@@ -4,7 +4,7 @@ import psutil
 from rich.live import Live
 from rich.table import Table
 
-from modules.load_color import load_color, Metric
+from modules.load_color import Metric, load_color
 from modules.memory_info import get_ram_usage
 
 

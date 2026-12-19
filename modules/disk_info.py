@@ -1,6 +1,6 @@
 import psutil
 
-GIB = 1024**3
+from modules.utils import GIB
 
 
 def show_disk_info():

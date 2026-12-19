@@ -3,8 +3,7 @@ import platform
 import psutil
 
 from modules.cpu_info import get_processor_name
-
-GIB = 1024**3
+from modules.utils import GIB
 
 
 def show_system_info():
