@@ -2,6 +2,8 @@ import time
 
 import psutil
 
+from modules.utils import MIB
+
 
 def show_processes():
     print("\n=== RUNNING PROCESSES ===")
@@ -20,12 +22,13 @@ def show_processes():
     for process in processes:
         try:
             cpu_percent = process.cpu_percent()
+            memory_mib = process.memory_info().rss / MIB
 
             print(f"PID: {process.pid}")
             print(f"Name: {process.name()}")
             print(f"Status: {process.status()}")
             print(f"CPU: {cpu_percent}%")
-            print(f"Memory: {process.memory_info()}")
+            print(f"Memory: {memory_mib:.2f} MiB")
             print("-" * 30)
 
         except psutil.Error:
