@@ -8,7 +8,7 @@ from modules.utils import MIB
 def show_processes():
     print("\n=== RUNNING PROCESSES ===")
 
-    processes = []
+    processes: list[psutil.Process] = []
 
     for process in psutil.process_iter():
         try:
