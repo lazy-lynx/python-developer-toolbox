@@ -1,3 +1,5 @@
+import psutil
+
 from modules.cpu_info import show_cpu_monitor
 from modules.disk_info import show_disk_info, show_disk_partitions
 from modules.network_info import show_network_info
@@ -34,7 +36,13 @@ if __name__ == "__main__":
                 continue
 
             _, func = menu[choice]
-            func()
+
+            try:
+                func()
+            except psutil.Error as error:
+                print(f"Could not read system data: {type(error).__name__}: {error}")
+            except Exception as error:  # noqa: BLE001
+                print(f"Something went wrong: {type(error).__name__}: {error}")
 
             choice = input("\nPress q to go back to the menu: ")
 
