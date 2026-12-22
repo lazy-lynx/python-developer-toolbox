@@ -1,5 +1,6 @@
 from modules.cpu_info import show_cpu_monitor
 from modules.disk_info import show_disk_info, show_disk_partitions
+from modules.network_info import show_network_info
 from modules.process_info import show_processes
 from modules.system_info import show_system_info
 
@@ -10,6 +11,7 @@ if __name__ == "__main__":
         "3": ("Show Disk Partitions", show_disk_partitions),
         "4": ("Show Processes", show_processes),
         "5": ("Show Cpu Monitor", show_cpu_monitor),
+        "6": ("Show Network Info", show_network_info),
         "0": ("Exit", None),
     }
 
