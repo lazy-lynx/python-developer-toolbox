@@ -28,6 +28,15 @@ def show_disk_info():
     print(f"Usage: {disk['percent']}%")
 
 
+def get_access_mode(opts):
+    options = opts.split(",")
+
+    if "ro" in options:
+        return "Read-Only"
+    else:
+        return "Read/Write"
+
+
 def show_disk_partitions():
     print("\n=== DISK PARTITIONS ===")
     partitions = psutil.disk_partitions()
@@ -38,11 +47,7 @@ def show_disk_partitions():
         if partition_device.startswith("/dev/loop"):
             continue
 
-        options = partition.opts.split(",")
-        if "ro" in options:
-            access_mode = "Read-Only"
-        else:
-            access_mode = "Read/Write"
+        access_mode = get_access_mode(partition.opts)
 
         print(f"Partition: {partition_device} ({access_mode})")
         print(f"Device: {partition.device}")
